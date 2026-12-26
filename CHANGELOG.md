@@ -1,5 +1,7 @@
-## 1.0.0-rc.1
+## 1.0.0
 
-- Katalog delapan kategori dengan 96 alat lokal.
-- Editor dua panel, ekspor berkas dan pratinjau.
-- Sematan, favorit, riwayat opsional dan pencarian keyboard.
+- DevVault menyediakan 96 alat dalam delapan kategori. Semua alat memproses data di perangkat pengguna tanpa perlu akun.
+- Editor dua panel mendukung unggah, pratinjau, penyalinan, dan unduh hasil.
+- Pencarian mendahulukan nama alat yang sama persis. Tekan Ctrl + K atau Cmd + K untuk membukanya.
+- Pengguna dapat menyematkan alat, menandai favorit, mengatur riwayat, dan mengaktifkan penyimpanan draf.
+- Halaman Tentang dan catatan rilis tersedia dalam bahasa Indonesia.

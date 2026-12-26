@@ -1,4 +1,5 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { version as versi } from "../package.json";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -197,7 +198,7 @@ export function Bingkai({ children }: { children: ReactNode }) {
         {menu.slice(4).map(tautan)}
         <div className="kaki">
           <Link to="/changelog" title="Catatan versi">
-            <span>DevVault</span> <small>v1.0.0-rc.1</small>
+            <span>DevVault</span> <small>v{versi}</small>
           </Link>
         </div>
       </nav>

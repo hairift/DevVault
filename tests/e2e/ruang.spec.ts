@@ -1,5 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
+import paket from "../../package.json" with { type: "json" };
 import AxeBuilder from "@axe-core/playwright";
+const nomorVersi = paket.version;
 async function siap(page: Page, rute = "/") {
   await page.goto(rute);
   await page.waitForFunction(() => !!localStorage.getItem("devvault"));
@@ -109,6 +111,20 @@ test("rute informasi dan 404", async ({ page }) => {
   ]) {
     await page.goto(rute);
     await expect(page.locator("h1").first()).toBeVisible();
+    if (rute === "/tentang") {
+      await expect(page.locator("h1")).toHaveText("Tentang DevVault");
+      await expect(
+        page.getByRole("link", { name: "Rilis v" + nomorVersi }),
+      ).toHaveAttribute(
+        "href",
+        "https://github.com/hairift/DevVault/releases/tag/v" + nomorVersi,
+      );
+    }
+    if (rute === "/changelog")
+      await expect(page.locator("main h2").first()).toHaveText(nomorVersi);
+    if (["/tentang", "/dokumentasi", "/changelog"].includes(rute)) {
+      await expect(page.locator("main")).not.toContainText("\u2014");
+    }
     if (rute.includes("tidak") || rute.includes("unknown"))
       await expect(page.locator("h1")).toContainText("404");
   }

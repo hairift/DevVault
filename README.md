@@ -1,8 +1,8 @@
 <div align="center">
 <img src="public/logo/devvault-icon.svg" alt="Monogram DV" width="76" />
 <h1>DevVault</h1>
-<p>Your Developer Toolkit, All in One Place.</p>
-<img src="https://img.shields.io/badge/versi-1.0.0--rc.1-187d6c" alt="Versi kandidat 1.0.0-rc.1" />
+<p>96 alat untuk pemrogram dalam satu ruang kerja.</p>
+<a href="https://github.com/hairift/DevVault/releases/latest"><img src="https://img.shields.io/badge/versi-1.0.0-187d6c" alt="Unduh rilis DevVault 1.0.0" /></a>
 <img src="https://img.shields.io/badge/TypeScript-strict-3178c6" alt="TypeScript strict" />
 <a href="https://github.com/hairift/DevVault/actions/workflows/ci.yml"><img src="https://github.com/hairift/DevVault/actions/workflows/ci.yml/badge.svg" alt="Verifikasi CI" /></a>
 </div>
@@ -39,18 +39,20 @@ Tekan **Ctrl + K** atau **Cmd + K**, ketik nama alat, lalu tekan Enter. Pilih **
 
 ## Katalog
 
-- **JSON & Data** — JSON Formatter, JSON Validator, JSON Minifier, JSON Tree Viewer, JSON to CSV, CSV to JSON, JSON to YAML, YAML to JSON, JSON to XML, XML to JSON, JSON Diff, JSON Escape, JSON Unescape, JSON to TypeScript, JSON Schema Validator.
-- **Teks** — Word Counter, Character Counter, Case Converter, Remove Duplicate Lines, Remove Empty Lines, Sort Lines, Reverse Text, Text Repeater, Find and Replace, Whitespace Remover, Slug Generator, Text Diff, Lorem Ipsum Generator, Text Statistics, Line Number Generator.
-- **Encoding** — Base64 Encoder, Base64 Decoder, URL Encoder, URL Decoder, HTML Entity Encoder, HTML Entity Decoder, Unicode Converter, Hex Converter, Binary Converter, ASCII Converter.
-- **Generator** — UUID v4 Generator, Random Number Generator, Random String Generator, QR Code Generator, Barcode Generator, Timestamp Generator, Placeholder Text Generator, HTML Boilerplate Generator, CSS Reset Generator, .gitignore Generator, License Template Generator, README Template Generator.
-- **Warna & Desain** — Color Picker, HEX to RGB, RGB to HEX, HSL Converter, Color Palette Generator, CSS Gradient Generator, Contrast Checker, Box Shadow Generator, Border Radius Generator, CSS Triangle Generator, CSS Filter Generator, SVG Viewer.
-- **Tanggal & Waktu** — Unix Timestamp Converter, Date Difference, Time Zone Converter, Date Formatter, Countdown Timer, Stopwatch, Cron Expression Builder, Duration Converter.
-- **Kode** — Markdown Editor, Markdown Preview, HTML Formatter, CSS Formatter, JavaScript Formatter, TypeScript Formatter, SQL Formatter, Code Diff Viewer, Regex Tester, HTTP Status Code Reference, MIME Type Reference, HTML Tag Reference, CSS Unit Converter, CSS Specificity Calculator.
-- **Konverter** — Number Base Converter, Unit Converter, File Size Converter, Image to Base64, Base64 to Image, Image Format Converter, Image Resizer, Image Compressor, SVG to PNG, CSV Viewer.
+- **JSON & Data** · JSON Formatter, JSON Validator, JSON Minifier, JSON Tree Viewer, JSON to CSV, CSV to JSON, JSON to YAML, YAML to JSON, JSON to XML, XML to JSON, JSON Diff, JSON Escape, JSON Unescape, JSON to TypeScript, JSON Schema Validator.
+- **Teks** · Word Counter, Character Counter, Case Converter, Remove Duplicate Lines, Remove Empty Lines, Sort Lines, Reverse Text, Text Repeater, Find and Replace, Whitespace Remover, Slug Generator, Text Diff, Lorem Ipsum Generator, Text Statistics, Line Number Generator.
+- **Encoding** · Base64 Encoder, Base64 Decoder, URL Encoder, URL Decoder, HTML Entity Encoder, HTML Entity Decoder, Unicode Converter, Hex Converter, Binary Converter, ASCII Converter.
+- **Generator** · UUID v4 Generator, Random Number Generator, Random String Generator, QR Code Generator, Barcode Generator, Timestamp Generator, Placeholder Text Generator, HTML Boilerplate Generator, CSS Reset Generator, .gitignore Generator, License Template Generator, README Template Generator.
+- **Warna & Desain** · Color Picker, HEX to RGB, RGB to HEX, HSL Converter, Color Palette Generator, CSS Gradient Generator, Contrast Checker, Box Shadow Generator, Border Radius Generator, CSS Triangle Generator, CSS Filter Generator, SVG Viewer.
+- **Tanggal & Waktu** · Unix Timestamp Converter, Date Difference, Time Zone Converter, Date Formatter, Countdown Timer, Stopwatch, Cron Expression Builder, Duration Converter.
+- **Kode** · Markdown Editor, Markdown Preview, HTML Formatter, CSS Formatter, JavaScript Formatter, TypeScript Formatter, SQL Formatter, Code Diff Viewer, Regex Tester, HTTP Status Code Reference, MIME Type Reference, HTML Tag Reference, CSS Unit Converter, CSS Specificity Calculator.
+- **Konverter** · Number Base Converter, Unit Converter, File Size Converter, Image to Base64, Base64 to Image, Image Format Converter, Image Resizer, Image Compressor, SVG to PNG, CSV Viewer.
 
 Baca [petunjuk setiap alat dan batas konversi](docs/PANDUAN-PENGGUNA.md).
 
 ## Menjalankan aplikasi
+
+[Unduh rilis stabil](https://github.com/hairift/DevVault/releases/latest) atau gunakan Git untuk mengambil versi terbaru dari cabang main.
 
 Gunakan Node.js 22.18.0 dan pnpm 10.19.0.
 

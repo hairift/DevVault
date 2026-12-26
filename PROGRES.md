@@ -13,3 +13,7 @@ Implementasi delapan kategori, 96 alat dan rute pendukung selesai dibuat. Pemeri
 ## Verifikasi setelah push pertama
 
 Commit 3740356 telah diterima origin/main. Deskripsi dan sepuluh topik diverifikasi melalui GitHub CLI. [GitHub Actions pertama](https://github.com/hairift/DevVault/actions/runs/51926574336) lulus. Pemeriksaan server pengembangan dilanjutkan dengan optimisasi awal dependensi pekerja dan prioritas pencarian nama persis. Tes regresi pencarian meningkatkan jumlah tes unit dan integrasi menjadi 142.
+
+## Rilis stabil 1.0.0
+
+Deskripsi repositori dan halaman Tentang menggunakan bahasa Indonesia. README dan panduan instalasi mengarahkan pengguna ke rilis stabil. Sidebar dan tautan rilis membaca nomor versi dari package.json. Pengujian halaman informasi memeriksa judul, tautan rilis, nomor versi, dan tanda baca.

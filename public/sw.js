@@ -1,5 +1,9 @@
-const versi = "devvault-rc1";
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+const versi = "devvault-1.0.0";
+self.addEventListener("activate", (e) =>
+  e.waitUntil(
+    Promise.all([self.clients.claim(), caches.delete("devvault-rc1")]),
+  ),
+);
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (

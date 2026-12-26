@@ -1,5 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { version as nomorVersi } from "../package.json";
 import { daftar } from "./fitur/daftar";
 import { contoh, otomatis, gambar } from "./fitur/opsi";
 export function Info() {
@@ -34,20 +35,50 @@ export function Info() {
       ) : jalur === "/tentang" ? (
         <>
           <img width="68" src="/favicon.svg" alt="" />
-          <h1>DevVault</h1>
-          <p>Your Developer Toolkit, All in One Place.</p>
+          <h1>Tentang DevVault</h1>
           <p>
-            Ruang kerja untuk mengolah data, menulis kode dan menyiapkan aset
-            tanpa akun. Dikembangkan oleh{" "}
-            <a href="https://github.com/hairift">hairift</a> dengan TanStack
-            Start, React dan TypeScript.
+            DevVault menyediakan {daftar.length} alat untuk pemrogram. Kamu bisa
+            merapikan JSON, membandingkan kode, membuat palet warna, dan
+            mengubah ukuran gambar langsung di peramban tanpa membuat akun.
           </p>
-          <a href="https://github.com/hairift/DevVault">Repositori GitHub</a>
+          <p>
+            Alat memproses data di perangkatmu. DevVault hanya menyimpan isi
+            editor jika kamu mengaktifkan penyimpanan draf di{" "}
+            <Link to="/pengaturan">Pengaturan</Link>.
+          </p>
+          <p>
+            <a href="https://github.com/hairift">hairift</a> mengembangkan
+            DevVault dengan TanStack Start, React, dan TypeScript.
+          </p>
+          <div className="kontrol">
+            <a
+              href={`https://github.com/hairift/DevVault/releases/tag/v${nomorVersi}`}
+            >
+              Rilis v{nomorVersi}
+            </a>
+            <a href="https://github.com/hairift/DevVault">
+              Kode sumber di GitHub
+            </a>
+          </div>
         </>
       ) : jalur === "/changelog" ? (
         <>
           <h1>Catatan versi</h1>
-          <pre>{versi.data || "Memuat…"}</pre>
+          {versi.isError ? (
+            <p>Catatan versi gagal dimuat.</p>
+          ) : versi.data ? (
+            versi.data
+              .split("\n")
+              .map((baris) =>
+                baris.startsWith("## ") ? (
+                  <h2 key={baris}>{baris.slice(3)}</h2>
+                ) : baris.trim() ? (
+                  <p key={baris}>{baris.replace(/^- /, "")}</p>
+                ) : null,
+              )
+          ) : (
+            <p>Memuat…</p>
+          )}
         </>
       ) : (
         <>
@@ -91,11 +122,16 @@ export function Info() {
         </>
       )}
       <div className="kontrol">
-        {["/tentang", "/dokumentasi", "/privasi", "/changelog"]
-          .filter((v) => v !== jalur)
-          .map((v) => (
+        {Object.entries({
+          "/tentang": "Tentang",
+          "/dokumentasi": "Dokumentasi",
+          "/privasi": "Privasi",
+          "/changelog": "Catatan versi",
+        })
+          .filter(([v]) => v !== jalur)
+          .map(([v, nama]) => (
             <Link key={v} to={v}>
-              {v.slice(1)}
+              {nama}
             </Link>
           ))}
       </div>
