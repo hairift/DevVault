@@ -13,11 +13,15 @@ Pengujian lokal memakai Windows, Node.js 22.18.0, pnpm 10.19.0, Vite 8.4.6 dan C
 | Rendah    | Nomor baris editor tidak sejajar dengan isi.                                                                                            | Samakan tinggi baris dan periksa ulang JSON Formatter.                                                      |
 | Rendah    | Data uji tabel kurang satu tanda kurung siku.                                                                                           | Koreksi contoh valid dan uji pengurutan tabel.                                                              |
 
+## Verifikasi server pengembangan
+
+Pemuatan pertama pekerja sempat membuat Vite mengoptimalkan dependensi ketika editor sudah terbuka. Dependensi pekerja kini didaftarkan lebih awal untuk mencegah editor dimuat ulang. Pencarian juga sempat mengutamakan CSS Unit Converter dibanding Unit Converter. Nama atau slug yang sama persis kini muncul lebih dulu. Pengujian mencakup 96 nama katalog. JSON Formatter, Unit Converter dan JavaScript Formatter diuji melalui pencarian di server pengembangan.
+
 ## Bukti lokal
 
 - pnpm build menghasilkan dist/client dan dist/server.
 - pnpm typecheck, pnpm lint dan pnpm format lulus.
-- pnpm test menghasilkan 141 tes lulus. Cakupan fungsi pemrosesan di src/fitur mencapai 285 dari 288 baris (98,95%) dan 283 dari 299 cabang (94,64%).
+- pnpm test menghasilkan 142 tes lulus. Cakupan fungsi pemrosesan di src/fitur mencapai 285 dari 288 baris (98,95%) dan 283 dari 299 cabang (94,64%).
 - pnpm e2e menghasilkan 106 tes lulus, termasuk 96 sesi alat dengan contoh atau keluaran otomatis. Setiap tes alat memeriksa error JavaScript, konsol, tampilan hasil dan, jika ada, dimensi gambar.
 - Skenario tambahan mencakup pencarian keyboard, favorit, salin, reset, unggah dan unduh JSON, data invalid, kategori, pengaturan, impor dan ekspor, draf, 404, cron, serta pemuatan ulang JSON dalam mode luring.
 - Pemeriksaan axe pada dashboard terang, dashboard gelap dan pengaturan tidak melaporkan pelanggaran untuk aturan yang dijalankan. Lebar yang diuji 375, 768, 1024 dan 1440 piksel. Sebelas tangkapan layar aplikasi tersedia di [docs/screenshot](docs/screenshot).

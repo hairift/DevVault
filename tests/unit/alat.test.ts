@@ -1,11 +1,14 @@
 import { it, expect } from "vitest";
-import { daftar } from "../../src/fitur/daftar";
+import { cari, daftar } from "../../src/fitur/daftar";
 import { proses } from "../../src/fitur/proses";
 import { bawaan, contoh, gambar, otomatis } from "../../src/fitur/opsi";
 const jalankan = (id: number, s = contoh(id), opsi = {}) =>
   proses(id, s, { ...bawaan(id), ...opsi });
 it("96 slug unik", () =>
   expect(new Set(daftar.map((a) => a.slug)).size).toBe(96));
+it("pencarian mendahulukan nama persis untuk semua alat", () => {
+  for (const alat of daftar) expect(cari(alat.nama)[0]).toBe(alat);
+});
 for (const { id, nama } of daftar.filter(
   (a) => !gambar(a.id) && ![44, 45, 64].includes(a.id),
 )) {

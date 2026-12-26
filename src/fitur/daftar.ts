@@ -816,18 +816,25 @@ export const daftar = [
   },
 ];
 export type Alat = (typeof daftar)[number];
-export const cari = (teks: string) =>
-  daftar.filter((a) =>
-    teks
-      .toLowerCase()
-      .trim()
-      .split(/\s+/)
-      .every((kata) =>
-        [a.nama, a.deskripsi, a.slug, kategori[a.kelompok].nama]
-          .join(" ")
-          .toLowerCase()
-          .includes(kata),
-      ),
-  );
+export function cari(teks: string) {
+  const frasa = teks.toLowerCase().trim().replace(/\s+/g, " ");
+  if (!frasa) return daftar;
+  const kata = frasa.split(" ");
+  function prioritas(a: Alat) {
+    const nama = a.nama.toLowerCase();
+    if (nama === frasa || a.slug === frasa) return 0;
+    if (nama.startsWith(frasa)) return 1;
+    if (nama.includes(frasa)) return 2;
+    return 3;
+  }
+  return daftar
+    .filter((a) => {
+      const indeks = [a.nama, a.deskripsi, a.slug, kategori[a.kelompok].nama]
+        .join(" ")
+        .toLowerCase();
+      return kata.every((k) => indeks.includes(k));
+    })
+    .sort((a, b) => prioritas(a) - prioritas(b));
+}
 export const urut = (nomor: number[]) =>
   nomor.flatMap((id) => daftar.filter((a) => a.id === id));
