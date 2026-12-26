@@ -1,0 +1,243 @@
+.judul-alat {
+  justify-content: start;
+  gap: 15px;
+}
+.judul-alat p,
+.setelan > p {
+  margin-top: 7px;
+}
+.kontrol {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+  font-size: 14px;
+}
+.kontrol label {
+  display: grid;
+  gap: 5px;
+  color: var(--redup);
+  max-width: 100%;
+}
+.kontrol input {
+  width: 148px;
+}
+.kontrol input[type="color"] {
+  height: 40px;
+  width: 72px;
+  padding: 4px;
+}
+.kontrol input[type="file"] {
+  width: 280px;
+}
+.kontrol textarea {
+  height: 72px;
+  width: 350px;
+}
+.kontrol button,
+.primer,
+.setelan > button {
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid var(--garis);
+  color: var(--teks);
+}
+.kontrol button:hover {
+  border-color: var(--redup);
+}
+.kontrol .primer,
+.primer {
+  background: var(--aksen);
+  color: var(--bg);
+  font-weight: 700;
+}
+.meja {
+  display: grid;
+  gap: var(--jarak);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.meja.tunggal {
+  grid-template-columns: minmax(0, 1fr);
+}
+.meja section {
+  height: clamp(360px, 58vh, 760px);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--rel);
+  display: flex;
+  flex-direction: column;
+}
+.bilah {
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 50px;
+  border-bottom: 1px solid var(--garis);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--bidang);
+}
+.meja section > div:not(.bilah),
+.meja textarea,
+.unggah {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+.keluaran > div[class*="cm-theme"],
+.meja textarea {
+  height: 100%;
+  width: 100%;
+}
+.meja .cm-editor,
+.meja .cm-gutters {
+  background: var(--rel);
+}
+.cm-content,
+pre,
+.meja textarea {
+  font:
+    14px/1.75 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.meja .cm-content {
+  padding: 14px 6px;
+}
+.meja .cm-gutters {
+  line-height: 1.75;
+}
+.meja .cm-editor {
+  font-size: 14px;
+}
+.meja img {
+  margin: 20px auto;
+  max-width: 90%;
+  max-height: 78%;
+  object-fit: contain;
+}
+.meja pre,
+.keluaran > p,
+.keluaran > .prosa {
+  padding: 20px;
+}
+.meja [role="alert"] {
+  color: #ff9589;
+  overflow-wrap: anywhere;
+}
+.terang [role="alert"] {
+  color: #a82222;
+}
+.catatan {
+  font-size: 13px;
+  margin-top: 15px;
+}
+.warna,
+.jam {
+  display: flex;
+  min-height: 220px;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow: hidden;
+  font-size: 32px;
+}
+.jam {
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 16px;
+}
+.jam output {
+  font: clamp(24px, 3vw, 40px) monospace;
+  width: 100%;
+  text-align: center;
+}
+details {
+  padding: 9px 0 9px 18px;
+  overflow-wrap: anywhere;
+}
+summary {
+  cursor: pointer;
+}
+details p {
+  margin: 6px 0 6px 18px;
+}
+th,
+td {
+  padding: 6px 12px;
+  border: 1px solid var(--garis);
+}
+.prosa,
+.setelan {
+  max-width: 800px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.prosa :is(h1, h2, h3, p, ul, ol, pre) {
+  margin-bottom: 16px;
+}
+.prosa :is(h2, h3) {
+  margin-top: 28px;
+}
+.prosa pre {
+  background: var(--bidang);
+  padding: 16px;
+  border-radius: 10px;
+}
+.prosa ul,
+.prosa ol {
+  list-style: revert;
+  padding-left: 24px;
+}
+.prosa details {
+  border-bottom: 1px solid var(--garis);
+  padding: 13px 0;
+}
+.setelan > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--garis);
+  gap: 20px;
+}
+.setelan input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--aksen);
+  flex: none;
+}
+@media (max-width: 780px) {
+  .meja {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meja section {
+    height: 340px;
+  }
+  .judul-alat .simbol {
+    display: none;
+  }
+  .judul-alat {
+    align-items: start;
+  }
+  .judul-alat h1 {
+    font-size: 22px;
+  }
+  .kontrol {
+    gap: 7px;
+  }
+  .kontrol button {
+    padding: 0 9px;
+  }
+  .kontrol input {
+    width: 135px;
+  }
+  .judul-alat p {
+    font-size: 14px;
+  }
+}

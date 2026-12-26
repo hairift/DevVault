@@ -1,0 +1,8 @@
+dist
+.output
+.tanstack
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+src/routeTree.gen.ts

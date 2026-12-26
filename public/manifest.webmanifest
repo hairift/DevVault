@@ -1,0 +1,9 @@
+{
+  "name": "DevVault",
+  "short_name": "DevVault",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c1014",
+  "theme_color": "#0c1014",
+  "icons": [{ "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }]
+}

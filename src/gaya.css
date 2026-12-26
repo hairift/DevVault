@@ -1,0 +1,721 @@
+@import "tailwindcss";
+@import "./meja.css";
+@import "@fontsource-variable/dm-sans/index.css";
+:root {
+  font:
+    15px "DM Sans Variable",
+    sans-serif;
+  background: #0d1014;
+}
+.app {
+  --bg: #0d1014;
+  --rel: #11151a;
+  --bidang: #161b21;
+  --garis: #292f37;
+  --teks: #f0f3f7;
+  --redup: #a0aaba;
+  --aksen: #64e2c0;
+  --pilih: #16312d;
+  --lebar: 242px;
+  --radius: 12px;
+  --jarak: 16px;
+  --bayang: 0 18px 60px #0004;
+  --gerak: 150ms ease;
+  --atas: 5;
+  color-scheme: dark;
+  color: var(--teks);
+  background: var(--bg);
+  min-height: 100dvh;
+}
+.terang {
+  --bg: #f8fafb;
+  --rel: #fff;
+  --bidang: white;
+  --garis: #dbe1e6;
+  --teks: #16222d;
+  --redup: #506073;
+  --aksen: #006951;
+  --pilih: #dbf6ee;
+  color-scheme: light;
+}
+svg.lucide,
+header svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+  flex: none;
+}
+button,
+a {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition:
+    color var(--gerak),
+    background var(--gerak),
+    border-color var(--gerak);
+}
+button,
+header a {
+  justify-content: center;
+  min-height: 34px;
+  min-width: 34px;
+  border-radius: 7px;
+  color: var(--redup);
+}
+button:hover,
+header a:hover,
+nav > a:hover,
+.hasil a:hover,
+.hasil a[aria-current="true"] {
+  background: var(--garis);
+  color: var(--teks);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 2px solid var(--aksen);
+  outline-offset: 2px;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--lebar);
+  border-right: 1px solid var(--garis);
+  background: var(--rel);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0 15px 12px;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--redup);
+}
+.merek,
+.kaki,
+.judul,
+.label,
+header,
+.tab,
+.pencarian,
+.mode,
+.aksi,
+h2,
+.rata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.merek {
+  height: 76px;
+  padding: 0 10px;
+  margin-bottom: 16px;
+  font-size: 23px;
+  letter-spacing: -1px;
+  color: var(--teks);
+}
+nav > a {
+  border-radius: 8px;
+  min-height: 40px;
+  margin-bottom: 3px;
+  padding: 0 13px;
+  gap: 13px;
+}
+small {
+  font-size: 12px;
+  color: var(--redup);
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+nav > a.aktif,
+button[aria-pressed="true"] {
+  color: var(--aksen);
+  background: var(--pilih);
+  font-weight: 650;
+}
+.label {
+  margin: 19px 4px 7px 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  min-height: 30px;
+}
+.label svg.lucide,
+.tab svg.lucide,
+.aksi svg.lucide,
+.judul button svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+.kaki {
+  margin-top: auto;
+  padding: 22px 12px 4px;
+  font-size: 13px;
+}
+.utama {
+  margin-left: var(--lebar);
+}
+header {
+  height: 66px;
+  border-bottom: 1px solid var(--garis);
+  justify-content: flex-start;
+  padding: 0 3%;
+  color: var(--redup);
+  font-size: 14px;
+}
+header b {
+  font-weight: 550;
+  color: var(--teks);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+header i {
+  height: 18px;
+  width: 1px;
+  margin: 0 8px;
+  background: var(--garis);
+}
+header .lokal {
+  font-size: 13px;
+  padding: 0 6px;
+}
+.lokal svg.lucide {
+  color: var(--aksen);
+  width: 16px;
+}
+main {
+  padding: 32px 4% 64px;
+  max-width: 1420px;
+  margin: auto;
+}
+h1 {
+  font-size: 30px;
+  font-weight: 680;
+  letter-spacing: -1.1px;
+  line-height: 1.25;
+}
+p {
+  color: var(--redup);
+  line-height: 1.55;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 32px 3.3%;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--aksen) 17%, var(--garis));
+  background: linear-gradient(
+    110deg,
+    var(--bidang),
+    color-mix(in srgb, var(--aksen) 7%, var(--rel))
+  );
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--aksen) 0.7px, transparent 1px) 0 0/17px 17px;
+  opacity: 0.2;
+  mask-image: linear-gradient(100deg, transparent 30%, black);
+  z-index: -2;
+}
+.ombak {
+  position: absolute;
+  right: -2%;
+  bottom: -6%;
+  width: 62%;
+  height: 98%;
+  mask-image: linear-gradient(100deg, transparent 6%, #000 62%);
+  z-index: -1;
+  color: var(--aksen);
+  opacity: 0.78;
+}
+.hero h1 {
+  font-size: clamp(28px, 2.65vw, 40px);
+  letter-spacing: -1.6px;
+}
+.hero p {
+  margin: 7px 0 24px;
+}
+.cari,
+.pencarian,
+input:not([type="checkbox"]),
+select,
+textarea {
+  background: var(--rel);
+  border: 1px solid var(--garis);
+  padding: 9px 12px;
+  border-radius: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.cari {
+  width: min(480px, 58%);
+  height: 48px;
+  justify-content: start;
+  padding: 0 15px;
+  gap: 12px;
+  font-size: 14px;
+  border-color: color-mix(in srgb, var(--redup) 20%, var(--garis));
+  background: var(--bg);
+}
+.cari:hover,
+article:hover {
+  border-color: color-mix(in srgb, var(--aksen) 48%, var(--garis));
+}
+kbd {
+  margin-left: auto;
+  font: 12px "DM Sans Variable";
+  border: 1px solid var(--garis);
+  background: var(--bidang);
+  padding: 3px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.judul {
+  margin: 29px 0 14px;
+}
+.judul.pertama {
+  margin-top: 0;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.55px;
+  font-weight: 640;
+  justify-content: start;
+}
+h2 svg {
+  color: var(--aksen);
+}
+.judul button {
+  font-size: 14px;
+  padding: 0 8px;
+}
+.sematan,
+.petak,
+.daftar,
+.atur {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--jarak);
+}
+article {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  background: var(--bidang);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  padding: 19px;
+  transition: border-color var(--gerak);
+}
+article a {
+  font-weight: 630;
+  letter-spacing: -0.3px;
+  font-size: 15.5px;
+}
+article a:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+article p {
+  font-size: 13.5px;
+  margin-top: 4px;
+}
+.simbol {
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  flex: none;
+  color: var(--ikon);
+}
+.simbol svg.lucide {
+  width: 24px;
+  height: 24px;
+}
+.terang .simbol {
+  color: color-mix(in srgb, var(--ikon) 53%, black);
+}
+.warna0 {
+  --ikon: #61e1bb;
+}
+.warna1 {
+  --ikon: #f8bd71;
+}
+.warna2 {
+  --ikon: #8ab6ff;
+}
+.warna3 {
+  --ikon: #b99aff;
+}
+.warna4 {
+  --ikon: #ff92b7;
+}
+.warna5 {
+  --ikon: #62d4ec;
+}
+.warna6 {
+  --ikon: #ff987b;
+}
+.warna7 {
+  --ikon: #a6d982;
+}
+.aksi {
+  position: relative;
+  margin-left: auto;
+  gap: 1px;
+}
+.aksi button[aria-pressed="true"] {
+  background: transparent;
+}
+.sematan article {
+  flex-direction: column;
+  align-items: start;
+  gap: 17px;
+  padding: 21px;
+}
+.sematan .aksi {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+.sematan article a {
+  font-size: 17px;
+}
+.sematan .simbol {
+  width: 46px;
+  height: 46px;
+}
+.tab {
+  margin: 30px 0 19px;
+  border-bottom: 1px solid var(--garis);
+}
+.tab > div:first-child {
+  display: flex;
+  gap: 26px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.tab > div:first-child button {
+  white-space: nowrap;
+  padding: 13px 0;
+  border-radius: 0;
+  font-weight: 560;
+  border-bottom: 2px solid transparent;
+  background: none;
+}
+.tab > div:first-child button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.mode {
+  gap: 0;
+  margin-bottom: 6px;
+  border: 1px solid var(--garis);
+  padding: 2px;
+  border-radius: 9px;
+}
+.mode button[aria-pressed="true"] {
+  background: var(--garis);
+  color: var(--teks);
+}
+.petak {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.petak article {
+  padding: 18px 40px 18px 17px;
+}
+.petak .aksi {
+  position: absolute;
+  top: 9px;
+  right: 6px;
+  flex-direction: column-reverse;
+}
+.petak .aksi button:first-child {
+  opacity: 0;
+}
+.petak article:is(:hover, :focus-within) .aksi button,
+.petak .aksi button[aria-pressed="true"] {
+  opacity: 1;
+}
+.daftar {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.daftar article {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  padding: 13px 4px;
+}
+.lanjut,
+.kosong a,
+.prosa a {
+  color: var(--aksen);
+}
+.lanjut {
+  margin: 24px auto;
+  display: flex;
+  width: fit-content;
+}
+.atur {
+  max-height: 300px;
+  overflow: auto;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 5px;
+}
+.atur button {
+  justify-content: start;
+  padding: 6px;
+  font-size: 14px;
+}
+.kosong {
+  padding: 30px;
+  text-align: center;
+  border: 1px dashed var(--garis);
+  border-radius: 12px;
+  color: var(--redup);
+}
+dialog,
+.toast {
+  background: var(--bidang);
+  color: var(--teks);
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  box-shadow: var(--bayang);
+}
+dialog {
+  margin: 12vh auto;
+  width: min(94vw, 580px);
+}
+dialog::backdrop {
+  background: #04081099;
+}
+.pencarian input:not([type="checkbox"]) {
+  border: 0;
+  flex: 1;
+  background: transparent;
+  padding: 4px;
+}
+.hasil {
+  max-height: 55vh;
+  padding: 8px;
+  overflow: auto;
+}
+.hasil a {
+  display: flex;
+  padding: 12px;
+  gap: 14px;
+  border-radius: 8px;
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  z-index: var(--atas);
+}
+.panel {
+  margin: 0;
+  height: 100dvh;
+  max-height: none;
+  width: 270px;
+  border-radius: 0;
+}
+.seluler {
+  display: none;
+}
+@media (min-width: 901px) {
+  .kecil {
+    --lebar: 72px;
+  }
+  .kecil aside :is(span, small, strong, .kaki) {
+    display: none;
+  }
+  .kecil aside .label {
+    height: 1px;
+    min-height: 1px;
+    overflow: hidden;
+    margin: 12px 0;
+    background: var(--garis);
+  }
+  .kecil nav > a,
+  .kecil .merek {
+    justify-content: center;
+    padding: 0;
+  }
+}
+@media (max-width: 1180px) {
+  .app {
+    --jarak: 12px;
+  }
+  .petak {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sematan article {
+    padding: 15px;
+  }
+  .sematan article a {
+    font-size: 15px;
+  }
+  main {
+    padding: 24px 3%;
+  }
+  .tab > div:first-child {
+    gap: 18px;
+  }
+}
+@media (max-width: 900px) {
+  aside,
+  .desktop {
+    display: none;
+  }
+  .seluler {
+    display: flex;
+  }
+  .utama {
+    margin: 0;
+  }
+  .sematan {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sematan article {
+    flex-direction: row;
+    padding-right: 35px;
+  }
+  .sematan .aksi {
+    right: 4px;
+    top: 6px;
+  }
+  .petak .aksi button:first-child {
+    opacity: 1;
+  }
+}
+@media (max-width: 680px) {
+  header .lokal,
+  .jejak,
+  header i,
+  header a[title^="Pintasan"],
+  kbd {
+    display: none;
+  }
+  header {
+    height: 56px;
+  }
+  main {
+    padding: 16px;
+  }
+  .hero {
+    padding: 22px 18px;
+  }
+  .hero p {
+    font-size: 14px;
+    max-width: 78%;
+    margin-bottom: 19px;
+  }
+  .ombak {
+    opacity: 0.35;
+    width: 74%;
+  }
+  .cari {
+    width: 100%;
+    font-size: 13px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .sematan article {
+    flex-direction: column;
+    padding: 14px;
+    gap: 12px;
+  }
+  .sematan p {
+    display: none;
+  }
+  .simbol,
+  .sematan .simbol {
+    width: 38px;
+    height: 38px;
+  }
+  .petak {
+    grid-template-columns: 1fr;
+  }
+  .tab {
+    margin-top: 16px;
+  }
+  .tab > div:first-child {
+    font-size: 14px;
+  }
+  .judul {
+    margin: 18px 0 10px;
+  }
+  .mode button {
+    min-width: 30px;
+  }
+  .hasil small {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 26px;
+  }
+  .daftar article {
+    gap: 8px;
+  }
+  .aksi button {
+    min-height: 36px;
+  }
+  .petak article {
+    min-height: 93px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app {
+    --gerak: 0s;
+  }
+}
+
+.tab-mini {
+  display: none;
+}
+.tab > div:first-child button {
+  flex-shrink: 0;
+}
+@media (max-width: 680px) {
+  .tab > div:first-child {
+    display: none;
+  }
+  .tab .tab-mini {
+    display: block;
+    max-width: 68%;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: var(--aksen);
+  }
+  .sematan article a {
+    overflow-wrap: anywhere;
+  }
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+}
+.cron input:not([type="checkbox"]) {
+  width: 80px;
+}
