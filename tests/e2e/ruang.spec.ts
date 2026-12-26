@@ -32,8 +32,8 @@ test("dashboard dan aksesibilitas dua tema", async ({ page }) => {
   await foto(page, "dashboard-desktop");
   await akses(page);
   await page.getByTitle("Ganti tema").click();
-  await foto(page, "dashboard-light");
   await akses(page);
+  await foto(page, "dashboard-light");
   await page.reload();
   await expect(page.locator(".terang")).toBeVisible();
   await page.getByTitle("Ganti tema").click();

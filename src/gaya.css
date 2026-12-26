@@ -51,10 +51,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  transition:
-    color var(--gerak),
-    background var(--gerak),
-    border-color var(--gerak);
+  /* Teks dan latar harus berganti serentak agar kontras tetap terjaga. */
+  transition: border-color var(--gerak);
 }
 button,
 header a {
